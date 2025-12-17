@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kompres dan resize foto KTP/Dokumen aman di browser tanpa upload.">
+    <title>SafeCompress Pro | Secure Document Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span class="brand-name">SafeCompress <span class="badge-pro">PRO</span></span>
+            </div>
+            <div class="trust-indicator">
+                <i class="fas fa-shield-check"></i>
+                <span>Enkripsi Sisi-Klien (Client-Side)</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container app-container">
+        
+        <header class="text-center mb-4">
+            <h1>Optimasi Dokumen Anda</h1>
+            <p class="subtitle">Kecilkan ukuran file KTP, KK, atau Foto Profil tanpa mengurangi keterbacaan. <br>Data diproses lokal di perangkat Anda.</p>
+        </header>
+
+        <div id="drop-zone" class="upload-zone">
+            <input type="file" id="file-input" accept="image/*" hidden>
+            <div class="upload-content">
+                <div class="icon-circle large">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                </div>
+                <h3>Drag & Drop File di Sini</h3>
+                <p>Mendukung JPG, PNG, WEBP (Maks 10MB)</p>
+                <button class="btn btn-primary mt-3" onclick="document.getElementById('file-input').click()">
+                    Pilih File Gambar
+                </button>
+            </div>
+        </div>
+
+        <div id="workspace" class="workspace hidden">
+            
+            <div class="settings-panel">
+                <div class="panel-header">
+                    <i class="fas fa-sliders"></i> Pengaturan Kompresi
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label>Kualitas Gambar <span id="quality-val" class="tag-value">80%</span></label>
+                        <input type="range" id="quality" min="10" max="100" value="80">
+                        <small>Semakin rendah, ukuran semakin kecil.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Lebar Maksimal (px)</label>
+                        <div class="input-group">
+                            <input type="number" id="max-width" placeholder="Auto (Asli)">
+                            <span class="unit">px</span>
+                        </div>
+                        <small>Kosongkan jika tidak ingin mengubah dimensi.</small>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Format Output</label>
+                        <select id="output-format">
+                            <option value="image/jpeg">JPEG (Disarankan)</option>
+                            <option value="image/webp">WEBP (Modern & Ringan)</option>
+                            <option value="image/png">PNG</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-block mt-3" id="btn-apply">
+                    <i class="fas fa-rotate"></i> Terapkan Perubahan
+                </button>
+            </div>
+
+            <div class="preview-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <span class="badge badge-gray">Original</span>
+                        <span id="size-orig">0 KB</span>
+                    </div>
+                    <div class="img-wrapper">
+                        <img id="img-orig" src="" alt="Original">
+                    </div>
+                    <div class="card-info">
+                        Dimensi: <span id="dim-orig">-</span>
+                    </div>
+                </div>
+
+                <div class="card highlight-border">
+                    <div class="card-head">
+                        <span class="badge badge-green">Hasil Optimasi</span>
+                        <div class="stat-group">
+                            <span id="size-new">0 KB</span>
+                            <span id="savings" class="badge-saving">-0%</span>
+                        </div>
+                    </div>
+                    <div class="img-wrapper">
+                        <div id="loader" class="loader hidden"></div>
+                        <img id="img-new" src="" alt="Compressed">
+                    </div>
+                    <div class="card-info">
+                        Dimensi: <span id="dim-new">-</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-success btn-block" onclick="downloadImage()">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-text" onclick="resetApp()">Upload Gambar Lain</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SafeCompress Pro. Dibuat dengan <i class="fas fa-heart text-red"></i> untuk Indonesia. | WFR</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
